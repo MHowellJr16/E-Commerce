@@ -1,8 +1,28 @@
 function renderBooks() {
-   const booksWrapper = document.querySelector(".books");
-   console.log(booksWrapper);
-}
+  const booksWrapper = document.querySelector(".books");
+  booksWrapper.innerHTML =
+    <div class="book">
+                            <figure class="book__img--wrapper">
+                                <img class="book__img" src="assets/crack the coding interview.png" alt=""></img>
+                            </figure>
+                            <div class="book__title">
+                                Crack the Coding Interview
+                            </div>
+                            <div class="book__ratings">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <div class="book__price">
+                                <span class="book__price--normal">59.99</span> 14.95
+                            </div>
+    </div> 
+} 
+setTimeout(() => {
 renderBooks();
+});
 function getBooks() {
     return [
   {
