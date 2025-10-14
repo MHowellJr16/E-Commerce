@@ -4,8 +4,7 @@ function renderBooks(filter) {
 
 
   if (filter === "LOW_TO_HIGH") {
-    console.log(filter)
-    books.sort((a, b) => a.originalPrice - b.originalPrice); 
+    books.sort((a, b) => {a.salePrice || a.originalPrice} - {b.salePrice || b.originalPrice}); 
   }
 
 
@@ -19,22 +18,17 @@ function renderBooks(filter) {
   }
 
 
-  let ratingStars = ""
-  let rating = 4.5
 
-
+function ratingsHTML(rating) {
+  let ratingStars = "";
   for (let i = 0; i < Math.floor(rating); i++) {
     ratingStars += '<i class="fas fa-star"></i>\n';
   }
-
-
-  if (!Number.isInteger) {
+  if (!Number.isInteger(rating)) {
     ratingStars += '<i class="fas fa-star-half-alt"></i>\n';
   }
-
-
-  console.log(ratingStars);
-
+  return ratingStars;
+}
   
   const booksHtml = books.map(book => {
    return ` <div class="book">
@@ -42,18 +36,14 @@ function renderBooks(filter) {
                                 <img class="book__img" src= "${book.url}" alt=""></img>
                             </figure>
                             <div class="book__title">
-                                Crack the Coding Interview
+                                ${book.title}
                             </div>
                             <div class="book__ratings">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star-half-alt"></i>
+                                ${ratingsHTML(book.rating)}
                             </div>
                             <div class="book__price">
                                 <span class="book__price--normal">$${book.originalPrice.toFixed(2)}</span> 
-                                   ? <span class="book__price--sale">$${book.salePrice}</span> : ''}
+                                   ? <span class="book__price--sale">$${priceHTML(book.originalPrice, book.salePrice)}</span> : ''}
                             </div>
                             <button class="btn btn--primary">
                                 Add to Cart
@@ -68,6 +58,13 @@ function renderBooks(filter) {
 }
 function filterBooks(event) {
     renderBooks(event.target.value);
+}
+
+function priceHTML(originalPrice, salePrice) {
+  if (!salePrice) {
+    return `$${originalPrice.toFixed(2)}`;
+  }
+    return "<span class='book__price--normal'>$" + originalPrice.toFixed(2) + "</span> <span class='book__price--sale'>$" + salePrice.toFixed(2) + "</span>"; 
 }
 setTimeout(() => {
 renderBooks();
