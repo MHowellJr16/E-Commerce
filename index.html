@@ -49,10 +49,10 @@
                         <h2 class="section__title books__header--title">
                             Features <span class="purple">Books</span>
                         </h2>
-                        <select id="filter">
+                        <select id="filter" onchange="filterBooks(event)" class="books__header--select">
                             <option value="" disabled selected>Sort</option>
                             <option value="HIGH_TO_LOW">Price, High to Low</option>
-                            <option value="RATING"></option>
+                            <option value="RATING">Rating</option>
                             <option value="LOW_TO_HIGH">Price, Low to High</option>
                         </select>
                     </div>

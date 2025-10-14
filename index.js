@@ -1,10 +1,45 @@
-function renderBooks() {
+function renderBooks(filter) {
   const booksWrapper = document.querySelector(".books");
   const books = getBooks();
+
+
+  if (filter === "LOW_TO_HIGH") {
+    console.log(filter)
+    books.sort((a, b) => a.originalPrice - b.originalPrice); 
+  }
+
+
+  else if (filter === "HIGH_TO_LOW") {
+    books.sort((a, b) => b.originalPrice - a.originalPrice); 
+  }
+
+
+  else if (filter === "RATING") {
+    books.sort((a, b) => b.rating - a.rating); 
+  }
+
+
+  let ratingStars = ""
+  let rating = 4.5
+
+
+  for (let i = 0; i < Math.floor(rating); i++) {
+    ratingStars += '<i class="fas fa-star"></i>\n';
+  }
+
+
+  if (!Number.isInteger) {
+    ratingStars += '<i class="fas fa-star-half-alt"></i>\n';
+  }
+
+
+  console.log(ratingStars);
+
+  
   const booksHtml = books.map(book => {
    return ` <div class="book">
                             <figure class="book__img--wrapper">
-                                <img class="book__img" src= "${book[0].url}" alt=""></img>
+                                <img class="book__img" src= "${book.url}" alt=""></img>
                             </figure>
                             <div class="book__title">
                                 Crack the Coding Interview
@@ -17,8 +52,8 @@ function renderBooks() {
                                 <i class="fas fa-star-half-alt"></i>
                             </div>
                             <div class="book__price">
-                                <span class="book__price--normal">$${book[0].originalPrice}</span> 
-                                  $${book[0].salePrice} ? <span class="book__price--sale">$${book[0].salePrice}</span> : ''}
+                                <span class="book__price--normal">$${book.originalPrice.toFixed(2)}</span> 
+                                   ? <span class="book__price--sale">$${book.salePrice}</span> : ''}
                             </div>
                             <button class="btn btn--primary">
                                 Add to Cart
@@ -26,9 +61,14 @@ function renderBooks() {
                             </div>
     </div> `
   });
+
+// $${book.salePrice.toFixed(2)}
  booksWrapper.innerHTML = booksHtml.join(""); 
- console.log(booksHtml);
-} 
+ //console.log(booksHtml);
+}
+function filterBooks(event) {
+    renderBooks(event.target.value);
+}
 setTimeout(() => {
 renderBooks();
 });
