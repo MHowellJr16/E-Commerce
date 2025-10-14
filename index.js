@@ -1,10 +1,10 @@
 function renderBooks() {
   const booksWrapper = document.querySelector(".books");
   const books = getBooks();
-  const booksHtml = books.map(books => {
+  const booksHtml = books.map(book => {
    return ` <div class="book">
                             <figure class="book__img--wrapper">
-                                <img class="book__img" src= "${books[0].url}" alt=""></img>
+                                <img class="book__img" src= "${book[0].url}" alt=""></img>
                             </figure>
                             <div class="book__title">
                                 Crack the Coding Interview
@@ -17,8 +17,8 @@ function renderBooks() {
                                 <i class="fas fa-star-half-alt"></i>
                             </div>
                             <div class="book__price">
-                                <span class="book__price--normal">$${books[0].originalPrice}</span> 
-                                  $${books[0].salePrice} ? <span class="book__price--sale">$${books[0].salePrice}</span> : ''}
+                                <span class="book__price--normal">$${book[0].originalPrice}</span> 
+                                  $${book[0].salePrice} ? <span class="book__price--sale">$${book[0].salePrice}</span> : ''}
                             </div>
                             <button class="btn btn--primary">
                                 Add to Cart
