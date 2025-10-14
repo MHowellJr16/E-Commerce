@@ -17,7 +17,8 @@ function renderBooks() {
                                 <i class="fas fa-star-half-alt"></i>
                             </div>
                             <div class="book__price">
-                                <span class="book__price--normal">$"${books[0].originalPrice}"</span> $"${books[0].salePrice}"
+                                <span class="book__price--normal">$${books[0].originalPrice}</span> 
+                                  $${books[0].salePrice} ? <span class="book__price--sale">$${books[0].salePrice}</span> : ''}
                             </div>
                             <button class="btn btn--primary">
                                 Add to Cart
@@ -25,6 +26,7 @@ function renderBooks() {
                             </div>
     </div> `
   });
+ booksWrapper.innerHTML = booksHtml.join(""); 
  console.log(booksHtml);
 } 
 setTimeout(() => {
